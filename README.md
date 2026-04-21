@@ -11,7 +11,7 @@
 ![Alt text](https://i.ibb.co/5jY3s2P/CRAWLER-SCHEDULE.png "Options Page")
 
 ## Requirements
-https://github.com/vsmov/vsmov-core
+https://github.com/vsphim/vsmov-core
 
 ## Install
 - Tại thư mục của Project: `composer require vsmov/vsmov-crawler`
