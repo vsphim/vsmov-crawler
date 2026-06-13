@@ -29,7 +29,10 @@ class VsMovCrawlerServiceProvider extends SP
                 'package_name' => 'vsmov/vsmov-crawler',
                 'icon' => 'la la-hand-grab-o',
                 'entries' => [
-                    ['name' => 'Crawler', 'icon' => 'la la-hand-grab-o', 'url' => backpack_url('/plugin/vsmov-crawler')],
+                    ['name' => 'VsMov', 'icon' => 'la la-hand-grab-o', 'url' => backpack_url('/plugin/vsmov-crawler')],
+                    ['name' => 'OPhim', 'icon' => 'la la-hand-grab-o', 'url' => backpack_url('/plugin/ophim-crawler')],
+                    ['name' => 'KKPhim', 'icon' => 'la la-hand-grab-o', 'url' => backpack_url('/plugin/kkphim-crawler')],
+                    ['name' => 'NguonC', 'icon' => 'la la-hand-grab-o', 'url' => backpack_url('/plugin/nguonc-crawler')],
                     ['name' => 'Option', 'icon' => 'la la-cog', 'url' => backpack_url('/plugin/vsmov-crawler/options')],
                 ],
             ]

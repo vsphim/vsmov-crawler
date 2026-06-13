@@ -20,15 +20,30 @@ class Crawler extends BaseCrawler
 
         $this->checkIsInExcludedList($payload);
 
-        $movie = Movie::where('update_handler', static::class)
-            ->where('update_identity', $payload['movie']['_id'])
+        $movie = Movie::where('name', $payload['movie']['name'])
+            ->where('type', $payload['movie']['type'])
+            ->where('publish_year', $payload['movie']['year'])
             ->first();
+
+        if(!$movie) {
+            $movie = Movie::where('origin_name', $payload['movie']['origin_name'])
+                ->where('publish_year', $payload['movie']['year'])
+                ->where('type', $payload['movie']['type'])
+                ->first();
+
+            if(!$movie) {
+                $movie = Movie::where('slug', $payload['movie']['slug'])
+                    ->where('type', $payload['movie']['type'])
+                    ->where('publish_year', $payload['movie']['year'])
+                    ->first();
+            }
+        }
 
         if (!$this->hasChange($movie, md5($body)) && $this->forceUpdate == false) {
             return false;
         }
 
-        $info = (new Collector($payload, $this->fields, $this->forceUpdate))->get();
+        $info = (new Collector($payload, $this->fields, $this->forceUpdate, $movie))->get();
 
         if ($movie) {
             $movie->updated_at = now();
@@ -144,26 +159,26 @@ class Crawler extends BaseCrawler
         $flag = 0;
         foreach ($payload['episodes'] as $server) {
             foreach ($server['server_data'] as $episode) {
-                if ($episode['link_m3u8']) {
+                if (!empty($episode['link_m3u8'])) {
                     Episode::updateOrCreate([
-                        'id' => $movie->episodes[$flag]->id ?? null
+                        'id' => $movie->episodes[$flag]->id ?? null,
+                        'server' => $server['server_name']
                     ], [
                         'name' => $episode['name'],
                         'movie_id' => $movie->id,
-                        'server' => $server['server_name'],
                         'type' => 'm3u8',
                         'link' => $episode['link_m3u8'],
                         'slug' => 'tap-' . Str::slug($episode['name'])
                     ]);
                     $flag++;
                 }
-                if ($episode['link_embed']) {
+                if (!empty($episode['link_embed'])) {
                     Episode::updateOrCreate([
-                        'id' => $movie->episodes[$flag]->id ?? null
+                        'id' => $movie->episodes[$flag]->id ?? null,
+                        'server' => $server['server_name']
                     ], [
                         'name' => $episode['name'],
                         'movie_id' => $movie->id,
-                        'server' => $server['server_name'],
                         'type' => 'embed',
                         'link' => $episode['link_embed'],
                         'slug' => 'tap-' . Str::slug($episode['name'])

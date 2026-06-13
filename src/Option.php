@@ -100,9 +100,30 @@ class Option
         return [
             'domain' => [
                 'name' => 'domain',
-                'label' => 'API Domain',
+                'label' => 'VsMov API Domain',
                 'type' => 'text',
                 'value' => 'https://vsmov.com/api',
+                'tab' => 'Setting'
+            ],
+            'domain_ophim' => [
+                'name' => 'domain_ophim',
+                'label' => 'OPhim API Domain',
+                'type' => 'text',
+                'value' => 'https://ophim1.com',
+                'tab' => 'Setting'
+            ],
+            'domain_kkphim' => [
+                'name' => 'domain_kkphim',
+                'label' => 'KKPhim API Domain',
+                'type' => 'text',
+                'value' => 'https://phimapi.com',
+                'tab' => 'Setting'
+            ],
+            'domain_nguonc' => [
+                'name' => 'domain_nguonc',
+                'label' => 'NguonC API Domain',
+                'type' => 'text',
+                'value' => 'https://phim.nguonc.com',
                 'tab' => 'Setting'
             ],
             'download_image' => [
@@ -180,6 +201,34 @@ class Option
             'crawler_schedule_enable' => [
                 'name' => 'crawler_schedule_enable',
                 'label' => '<b>Bật/Tắt tự động</b>',
+                'default' => false,
+                'type' => 'checkbox',
+                'tab' => 'Schedule'
+            ],
+            'crawler_schedule_enable_vsmov' => [
+                'name' => 'crawler_schedule_enable_vsmov',
+                'label' => '<b>Bật/Tắt tự động VsMov</b>',
+                'default' => false,
+                'type' => 'checkbox',
+                'tab' => 'Schedule'
+            ],
+            'crawler_schedule_enable_ophim' => [
+                'name' => 'crawler_schedule_enable_ophim',
+                'label' => '<b>Bật/Tắt tự động OPhim</b>',
+                'default' => false,
+                'type' => 'checkbox',
+                'tab' => 'Schedule'
+            ],
+            'crawler_schedule_enable_kkphim' => [
+                'name' => 'crawler_schedule_enable_kkphim',
+                'label' => '<b>Bật/Tắt tự động KKPhim</b>',
+                'default' => false,
+                'type' => 'checkbox',
+                'tab' => 'Schedule'
+            ],
+            'crawler_schedule_enable_nguonc' => [
+                'name' => 'crawler_schedule_enable_nguonc',
+                'label' => '<b>Bật/Tắt tự động NguonC</b>',
                 'default' => false,
                 'type' => 'checkbox',
                 'tab' => 'Schedule'

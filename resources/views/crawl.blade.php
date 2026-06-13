@@ -12,7 +12,7 @@
 @section('header')
     <section class="container-fluid">
         <h2>
-            <span class="text-capitalize">Movies</span>
+            <span class="text-capitalize">VsMov</span>
             <small>Crawler</small>
         </h2>
     </section>
