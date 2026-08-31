@@ -1,9 +1,9 @@
 {
-    "name": "vsmov/vsmov-crawler",
+    "name": "vsmov2/vsmov-crawler",
     "description": "vsmov crawler",
     "type": "package",
     "require": {
-        "vsmov/vsmov-core": "^1.0.0",
+        "vsmov2/vsmov-core": "^1.0.0",
         "intervention/image": "^2.7"
     },
     "license": "MIT",
